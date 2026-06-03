@@ -341,6 +341,33 @@ V0.1 明确不做：
 - 多模型 Provider：扩展 OpenAI、Claude、通义、智谱等模型。
 - 更系统的测试：补充单元测试、端到端测试和 AI 输出回归样例。
 
+## 版本管理
+
+当前建议将 `main` 作为线上稳定分支，保留 V1 版本；后续 2.0 功能开发在 `v2` 分支进行，避免直接影响已经部署的线上版本。
+
+推荐分支策略：
+
+```text
+main        线上稳定版 / V1
+v2          2.0 开发分支
+feature/*   具体功能分支
+```
+
+推荐流程：
+
+```bash
+git checkout main
+git tag v1.0.0
+git push origin v1.0.0
+
+git checkout -b v2
+git push -u origin v2
+```
+
+开发 V2 时优先在 `v2` 或 `feature/*` 分支提交。确认 2.0 功能、验收和部署都稳定后，再将 `v2` 合并回 `main`，触发正式线上版本更新。
+
+如果需要保留线上 V1，同时预览 V2，可以将正式域名绑定 `main` 分支，将测试域名或 Vercel Preview Deployment 用于 `v2` 分支。
+
 ## 项目结构
 
 ```text
